@@ -151,9 +151,7 @@ public class Main {
 
         ConsultasSucursales cs = new ConsultasSucursales();
         String archivo = "D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\sucursales.xml";
-
         int opcion;
-
         do {
             System.out.println("\n===== CONSULTAS DE SUCURSALES =====");
             System.out.println("1. Mostrar cuentas de tipo AHORRO");
