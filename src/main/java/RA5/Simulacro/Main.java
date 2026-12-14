@@ -1,66 +1,98 @@
 package RA5.Simulacro;
 
+import net.sf.saxon.s9api.SaxonApiException;
+import net.sf.saxon.s9api.XdmItem;
+import net.sf.saxon.s9api.XdmValue;
+
 import java.util.Scanner;
 
 public class Main {
+    static Scanner sc = new Scanner(System.in);
 
-    private static final Scanner sc = new Scanner(System.in);
+    static OperacionesMedicos cx = new OperacionesMedicos();
 
-    public static void main(String[] args) {
+    private static int leerEntero() {
+        while (! sc.hasNextInt()) {
+            System.out.print("Introduce un número válido: ");
+            sc.next();
+        }
+        int numero = sc.nextInt();
+        sc.nextLine();
+        return numero;
+    }
+
+    static void main(String[] args) {
+        String archivoHospitales = "Hospitales.xml";
+        String archivoMedicos = "Medicos.xml";
         int opcion;
-        Consultas ch = new Consultas();
-        String hospitalesXML = "D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Hospitales.xml";
         do {
-            System.out.println("=====================");
-            System.out.println(" MENU DE CONSULTAS ");
-            System.out.println("=====================");
-            System.out.println("1. Médicos y su hospital");
-            System.out.println("2. Medicos de Barcelona");
-            System.out.println("3. Hospitales con más de un teléfono");
-            System.out.println("4. Cardiología en Madrid");
-            System.out.println("5. Hospital San Carlos");
-            System.out.println("6. Médicos de Sevilla");
-            System.out.println("7. Médicos y ciudad del hospital");
-            System.out.println("0. Salir");
-            System.out.println("=====================");
-            System.out.print("Selecciona una opción: ");
-            opcion = sc.nextInt();
+            System.out.println("""
+                    ====================================
+                               MENU DE CONSULTAS
+                    ====================================
+                    1. Listar todos los hospitales
+                    2. Hospitales de Barcelona
+                    3. Hospitales con más de un teléfono
+                    4. Cardiología en Madrid
+                    5. Hospital San Carlos
+                    6. Médicos de Sevilla
+                    7. Médicos y ciudad del hospital
+                    0. Salir
+                    =====================================
+                    Selecciona una opción:
+                    """);
+            opcion = leerEntero();
+            String xquery = null;
+            String archivoH = archivoHospitales;
+            String archivoM = archivoMedicos;
             switch (opcion) {
                 case 1:
-                    System.out.println("OBTENER LOS MEDICOS Y SUS HOSPITALES");
-                    ch.mostrarMedicosYHospitales("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.mostrarMedicosYSuHospital();
                     break;
                 case 2:
-                    System.out.println("OBTENER LOS MEDICOS DE BARCELONA");
-                    ch.mostrarMedicosBarcelona("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.mostrarMedicosBarcelona();
                     break;
                 case 3:
-                    System.out.println("OBTENER LOS HOSPITALES CON MÁS DE DOS TELÉFONO");
-                    ch.mostrarHospitalesMasDeUnTelefono("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.mostrarHospitalesConMasDeUnTelefono();
                     break;
                 case 4:
-                    System.out.println("OBTENER LOS MEDICOS DE CARDIOLOGÍA DE MADRID");
-                    ch.mostrarCardiologiaMadrid("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.obtenerCardiologosMadrid();
                     break;
                 case 5:
-                    System.out.println("OBTENER EL HOSPITAL SAN CARLOS");
-                    ch.mostrarMedicosHospitalSanCarlos("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.mostrarMedicosHospitalSanCarlos();
                     break;
                 case 6:
-                    System.out.println("OBTENER LOS MEDICOS DE SEVILLA");
-                    ch.mostrarMedicosSevilla("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.mostrarMedicosDeSevilla();
                     break;
                 case 7:
-                    System.out.println("OBTENER LOS MEDICOS Y LA CIUDAD DE SU HOSPITAL");
-                    ch.mostrarMedicosYCiudadHospital("D:\\USERS_NO_BORRAR\\marcos.garcia222\\IdeaProjects\\DAM-AccesoADatos\\src\\main\\java\\RA5\\Simulacro\\Medicos.xml", hospitalesXML);
+                    xquery = cx.mostrarMedicosYCiudadDelHospital();
                     break;
                 case 0:
-                    System.out.println("Fin del programa.");
+                    System.out.println("Saliendo del programa...");
                     break;
                 default:
                     System.out.println("Opción no válida.");
+                    continue;
+            }
+            try {
+                XdmValue resultadoM =
+                        Operaciones.ejecutarConsulta(xquery, archivoM);
+                XdmValue resultadoH =
+                        Operaciones.ejecutarConsulta(xquery, archivoH);
+                if (resultadoM.isEmptySequence() || resultadoH.isEmptySequence()) {
+                    System.out.println("No se encontraron resultados.");
+                } else {
+                    for (XdmItem item : resultadoH) {
+                        System.out.println(item);
+                    }
+                    for (XdmItem item : resultadoM) {
+                        System.out.println(item);
+                    }
+                }
+            } catch (SaxonApiException e) {
+                System.out.println("Error al ejecutar la consulta XQuery.");
+                e.printStackTrace();
             }
         } while (opcion != 0);
-        sc.close();
     }
 }
