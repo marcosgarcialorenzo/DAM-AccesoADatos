@@ -2,43 +2,45 @@ package RA5.Simulacro;
 
 public class OperacionesMedicos {
     public String mostrarMedicosYSuHospital() {
-        String xquery =
-                "for $m in doc('file:Medicos.xml')//medico,$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id] return concat($m/nombre, ' - ', $h/nombre)";
-        return xquery;
+        return "for $m in doc('file:Medicos.xml')//medico," +
+                "$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id] " +
+                "return concat($m/nombre, ' - ', $h/nombre)";
+        // el for recorre cada medico y $h su hospital donde el id del hospital coincide con el hospital_id del medico
+        // return concat devuelve el nombre del medico y el nombre del hospital separados por un guion sin etiquetas
+        // <medico>
     }
 
     public String mostrarMedicosBarcelona() {
-        String xquery =
-                "for $h in doc('file:Hospitales.xml')//hospital[ciudad='Barcelona'],$m in doc('file:Medicos.xml')//medico[hospital_id = $h/@id] return $m/nombre";
-        return xquery;
+        return "for $h in doc('file:Hospitales.xml')//hospital[ciudad='Barcelona']," +
+                "$m in doc('file:Medicos.xml')//medico[hospital_id = $h/@id] " +
+                "return $m/nombre";
     }
 
     public String mostrarHospitalesConMasDeUnTelefono() {
-        String xquery =
-                "";
-        return xquery;
+        return "f";
     }
 
     public String obtenerCardiologosMadrid() {
-        String xquery =
-                "for $m in doc('file:Medicos.xml')//medico[especialidad='Cardiología'],$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id and ciudad='Madrid'] return $m/nombre";
-        return xquery;
+        return "for $m in doc('file:Medicos.xml')//medico[especialidad='Cardiología']," +
+                "$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id and ciudad='Madrid']" +
+                "return $m/nombre";
     }
 
     public String mostrarMedicosHospitalSanCarlos() {
-        String xquery =
-                "for $h in doc('file:Hospitales.xml')//hospital[nombre='Hospital San Carlos'], $m in doc('file:Medicos.xml')//medico[hospital_id = $h/@id] return $m/nombre";
-        return xquery;
+        return "for $h in doc('file:Hospitales.xml')//hospital[nombre='Hospital San Carlos'], " +
+                "$m in doc('file:Medicos.xml')//medico[hospital_id = $h/@id] " +
+                "return $m/nombre";
     }
 
     public String mostrarMedicosDeSevilla() {
-        String xquery =
-                "for $h in doc('file:Hospitales.xml')//hospital[ciudad='Sevilla'], $m in doc('file:Medicos.xml')//medico[hospital_id = $h/@id] return $m/nombre";
-        return xquery;
+        return "for $h in doc('file:Hospitales.xml')//hospital[ciudad='Sevilla'], " +
+                "$m in doc('file:Medicos.xml')medico[hospital_id = $h/@id] " +
+                "return $m/nombre";
     }
+
     public String mostrarMedicosYCiudadDelHospital() {
-        String xquery =
-                "for $m in doc('file:Medicos.xml')//medico,$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id] return concat($m/nombre, ' - ', $h/ciudad)";
-        return xquery;
+        return "for $m in doc('file:Medicos.xml')//medico, " +
+                "$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id] " +
+                "return concat($m / nombre, ' - ', $h / ciudad) ";
     }
 }
