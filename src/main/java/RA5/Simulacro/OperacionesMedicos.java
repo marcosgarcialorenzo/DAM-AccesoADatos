@@ -17,7 +17,11 @@ public class OperacionesMedicos {
     }
 
     public String mostrarHospitalesConMasDeUnTelefono() {
-        return "f";
+        return "for $m in doc('file:Medicos.xml')//medico," +
+                "$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id] " +
+                "where count($h/telefonos/telefono) > 1 " +   // el where filtra los hospitales que tienen más de un teléfono
+                "return <medico>{$m/nombre}{$m/especialidad}<hospital>{$h/nombre/text()}</hospital></medico>";
+        //lo de /nombre/text() es para que solo devuelva el texto del nombre del hospital sin etiquetas
     }
 
     public String obtenerCardiologosMadrid() {
