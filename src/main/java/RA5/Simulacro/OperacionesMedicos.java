@@ -47,4 +47,9 @@ public class OperacionesMedicos {
                 "$h in doc('file:Hospitales.xml')//hospital[@id = $m/hospital_id] " +
                 "return concat($m / nombre, ' - ', $h / ciudad) ";
     }
+
+    // Truco para el examen: si vas a aplicar count, max, sum, avg, necesitas una secuencia entera, es decir, let.
+    //for $h in /hospitales/hospital
+    //let $n := count($h/telefonos/telefono)     (: $n se recalcula para CADA hospital :)
+    //return <hospital nombre="{$h/nombre}" telefonos="{$n}"/>
 }
